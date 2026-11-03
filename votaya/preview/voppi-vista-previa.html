@@ -331,6 +331,39 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; letter-sp
 .feed .ptiles button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgb(0 0 0 / .75)); }
 .feed .ptiles b { position: absolute; z-index: 1; left: 12px; bottom: 10px; font-weight: 900; font-size: 18px; letter-spacing: -.04em; }
 .feed .plist { display: block; width: 100%; margin-top: 14px; border: 1px solid rgb(255 255 255 / .3); border-radius: 999px; padding: 12px; font-weight: 700; font-size: 14px; color: #fff; }
+.bz h1 { font-weight: 900; letter-spacing: -.05em; line-height: 1; margin: 0; font-size: clamp(36px, 7cqi, 54px); }
+.bz h1 i, .bz-hero h1 i { font-style: normal; color: var(--pink); }
+.bz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 6px 0 18px; }
+.bz-h2 { font-weight: 900; font-size: 24px; letter-spacing: -.045em; margin: 26px 0 10px; }
+.bz h3 { font-weight: 800; font-size: 17px; letter-spacing: -.03em; margin: 0 0 6px; }
+.demo-note { background: var(--wash); border-radius: 12px; padding: 7px 12px; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 12px; display: inline-block; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+@container app (min-width: 700px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kpis > div { border-radius: 20px; padding: 14px; background: var(--wash); }
+.kpis > div:first-child { background: var(--lime); }
+.kpis > div:nth-child(2) { background: var(--ink); color: #fff; } .kpis > div:nth-child(2) dd:not(.h) { color: var(--lime); }
+.kpis dt { font-size: 12px; font-weight: 600; opacity: .75; } .kpis dd { margin: 4px 0 0; font-weight: 900; font-size: 28px; letter-spacing: -.05em; }
+.kpis dd.h { font-size: 11.5px; font-weight: 500; letter-spacing: 0; opacity: .7; }
+.bz-scroll { overflow-x: auto; }
+.bz-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bz-table th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 4px; border-bottom: 1px solid var(--rule); }
+.bz-table td { padding: 9px 4px; border-bottom: 1px solid var(--rule); } .bz-table .v { text-align: right; font-variant-numeric: tabular-nums; }
+.bz-table small { display: block; color: var(--muted); font-size: 12px; } .bz-table tbody tr[data-bpoll]:hover b { text-decoration: underline; }
+.bz-table .st { background: var(--lime); border-radius: 99px; padding: 3px 9px; font-size: 12px; font-weight: 800; }
+.bz-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.bz-two { display: grid; gap: 10px 28px; } @container app (min-width: 800px) { .bz-two { grid-template-columns: 1fr 1fr; } }
+.bz-three { display: grid; gap: 22px; } @container app (min-width: 900px) { .bz-three { grid-template-columns: repeat(3, 1fr); } }
+.bz-res { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bz-res div { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; } .bz-res span { color: var(--ink-2, #3b3a42); }
+.bz-res i, .bz-bars i { display: block; height: 11px; border-radius: 99px; background: var(--wash); } .bz-res i b, .bz-bars i b { display: block; height: 100%; border-radius: 99px; background: var(--ink); }
+.bz-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bz-bars li { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; } .bz-bars em { font-style: normal; font-weight: 500; }
+.bz-hero { display: grid; gap: 22px; } @container app (min-width: 800px) { .bz-hero { grid-template-columns: 1.2fr 1fr; } }
+.bz-hero p { font-size: 17px; } .bz-list { padding-left: 18px; font-weight: 600; } .bz-list li::marker { color: var(--pink); }
+.bz-form { background: var(--lime); border-radius: 26px; padding: 22px; display: grid; gap: 10px; align-content: start; } .bz-form h2 { margin: 0; font-weight: 900; letter-spacing: -.04em; } .bz-form p { margin: 0; font-size: 14px; }
+.bz-cards { display: grid; gap: 10px; } @container app (min-width: 700px) { .bz-cards { grid-template-columns: repeat(3, 1fr); } }
+.bz-cards > div { background: var(--wash); border-radius: 20px; padding: 16px; display: grid; gap: 4px; } .bz-cards .n { color: var(--pink); font-weight: 900; font-size: 20px; } .bz-cards p { margin: 0; font-size: 14px; }
+@media print { header, footer, .tabbar, .modebtn, .no-print, #foot { display: none !important; } }
 .searchpill { display: flex; gap: 6px; background: var(--wash); border-radius: 999px; padding: 6px; margin-bottom: 14px; }
 .searchpill input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 12px; font-size: 16px; font-weight: 500; outline: none; }
 .stats b { display: block; font-weight: 900; font-size: 32px; letter-spacing: -.04em; }
@@ -365,7 +398,7 @@ footer .fl i { font-style: normal; color: var(--pink); }
   <div class="right" id="hright"></div>
 </div></header>
 <main class="wrap" id="app"></main>
-<footer id="foot"><div class="in"><span class="fl">voppi<i>!</i></span><span>El mundo opina. ¿Y tú?</span><span>Empresas y marcas</span><span>Privacidad</span><span>Las votaciones populares no son estudios representativos. Datos de demostración.</span></div></footer>
+<footer id="foot"><div class="in"><span class="fl">voppi<i>!</i></span><span>El mundo opina. ¿Y tú?</span><button data-go="empresas" style="color:inherit">Empresas y marcas</button><button data-go="brand" style="color:inherit">Panel de marca</button><span>Privacidad</span><span>Las votaciones populares no son estudios representativos. Datos de demostración.</span></div></footer>
 <nav class="tabbar" id="tabbar" aria-label="Navegación inferior"><ul>
   <li><button data-go="home"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>Inicio</button></li>
   <li><button data-go="feed"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 8h6M9 12h4"/></svg>Encuestas</button></li>
@@ -607,6 +640,30 @@ function optionList(p) {
   return `<div class="optlist">${rows}${other}</div>${wis}`;
 }
 
+/* ---------------- Panel de marca (datos de ejemplo ficticios) ---------------- */
+const DEMO_BRAND = { name: "Zapatillas Nova (ficticia)", polls: [
+  { key: "color", title: "¿Qué color prefieres para la nueva zapatilla?", private: true, opts: [["Lima", 46], ["Rosa", 31], ["Negro", 23]], total: 842, seed: 7 },
+  { key: "suela", title: "¿Suela blanca o suela negra?", private: true, opts: [["Blanca", 58], ["Negra", 42]], total: 515, seed: 13 },
+  { key: "cafe", title: "¿Café o té?", private: false, opts: [["Café", 71], ["Té", 29]], total: 2100, seed: 3 },
+] };
+function brandData(b) {
+  let seed = b.seed;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const rows = b.opts.map(([l, w]) => ({ l, n: Math.round((b.total * w) / 100) }));
+  const pc = pcts(rows.map((r) => r.n));
+  rows.forEach((r, i) => (r.pct = pc[i]));
+  const days = Array.from({ length: 30 }, (_, i) => (i < 30 - 12 ? 0 : Math.round((b.total / 12) * (0.4 + rnd() * 1.2))));
+  const win = rows[0].l;
+  const mk = (groups) => groups.map(([g, share]) => [g, rnd() > 0.85 && rows[1] ? rows[1].l : win, Math.round(rows[0].pct - 6 + rnd() * 14), Math.round(b.total * 0.7 * share)]);
+  return {
+    rows, days, total: b.total, verified: 68 + Math.round(rnd() * 8), views: Math.round(b.total * (1.3 + rnd() * 0.6)), shares: Math.round(b.total * (0.08 + rnd() * 0.06)),
+    seg: { pais: mk([["🇪🇸 España", 0.42], ["🇲🇽 México", 0.16], ["🇦🇷 Argentina", 0.1], ["🇨🇴 Colombia", 0.08]]), edad: mk([["18-24 años", 0.31], ["25-34 años", 0.29], ["35-44 años", 0.19], ["45-54 años", 0.11]]), genero: mk([["Mujer", 0.48], ["Hombre", 0.46]]) },
+    sources: [["Instagram", Math.round(b.total * 0.6)], ["WhatsApp", Math.round(b.total * 0.38)], ["TikTok", Math.round(b.total * 0.25)], ["Directo / otros", Math.round(b.total * 0.12)]],
+    channels: [["WhatsApp", Math.round(b.total * 0.05)], ["Instagram", Math.round(b.total * 0.03)], ["Enlace copiado", Math.round(b.total * 0.02)]],
+  };
+}
+function kpis(items) { return `<dl class="kpis">${items.map(([l, v, h]) => `<div><dt>${l}</dt><dd>${v}</dd>${h ? `<dd class="h">${h}</dd>` : ""}</div>`).join("")}</dl>`; }
+
 /* ---------------- Páginas ---------------- */
 const tileImg = { comida: "pizza", deportes: "stadium", entretenimiento: "cinema", "estilo-de-vida": "beach", tecnologia: "phoneA", marcas: "colaRed", paises: "city", productos: "social", politica: "ballot" };
 const pages = {
@@ -684,6 +741,40 @@ const pages = {
       <label class="field">País<select id="country" required><option value="">Elige tu país</option>${["Argentina", "Chile", "Colombia", "España", "Estados Unidos", "México", "Perú", "Venezuela"].map((c) => `<option>${c}</option>`).join("")}</select></label>
       <label class="check"><input type="checkbox" required>Tengo 16 años o más y acepto las condiciones y la política de privacidad.</label><button class="btn btn-ink" style="padding:13px">Empezar a votar</button></form>`);
   },
+  empresas() {
+    const formats = [["01", "Test de producto privado", "¿Qué color, sabor o modelo prefiere tu cliente? Encuesta solo con enlace. Decide antes de fabricar."], ["02", "Encuesta patrocinada", "Tu pregunta en voppi!, marcada como patrocinada. Notoriedad y conversación."], ["03", "Campaña con creadores", "Cada creador comparte su enlace y medimos visitas, votos y registros."]];
+    return `<div class="bz"><div class="bz-hero"><div><span class="kicker">voppi! para marcas</span><h1>Pregunta a tus clientes<i>.</i> Decide con datos<i>.</i></h1><p>Lanza una encuesta en minutos, compártela donde ya está tu público y mira en directo qué prefiere cada país, edad y género.</p>
+      <ul class="bz-list">${["Resultados en directo y votos por día", "Desglose por país, edad y género (cuentas verificadas)", "De dónde llegan las visitas: Instagram, TikTok, WhatsApp…", "Informe en PDF y datos en CSV"].map((t) => `<li>${t}</li>`).join("")}</ul></div>
+      <form class="bz-form" id="leadForm"><h2>Pide un piloto</h2><p>Te abrimos el panel de tu marca y lanzamos juntos la primera encuesta.</p><label class="field">Empresa<input required></label><label class="field">Email<input type="email" required></label><button class="btn btn-ink" style="padding:12px">Quiero un piloto</button></form></div>
+      <h2 class="bz-h2">Formatos</h2><div class="bz-cards">${formats.map(([n, t, d]) => `<div><b class="n">${n}</b><b>${t}</b><p>${d}</p></div>`).join("")}</div>
+      <div class="cta"><div><h2>¿Ya tienes acceso<i>?</i></h2><p>Entra en el panel de tu marca (en la vista previa, con datos de ejemplo).</p></div><button class="btn" data-go="brand">Ver panel de marca</button></div></div>`;
+  },
+  brand() {
+    const rows = DEMO_BRAND.polls.map((b) => { const d = brandData(b); return `<tr data-bpoll="${b.key}" style="cursor:pointer"><td><b>${esc(b.title)}</b><small>${b.private ? "Privada · solo con enlace" : "Pública · patrocinada"}</small></td><td><span class="st">Activa</span></td><td class="v">${fmt(d.total)}</td><td class="v">${fmt(d.views)}</td><td class="v">${fmt(d.shares)}</td></tr>`; }).join("");
+    const tot = DEMO_BRAND.polls.map(brandData).reduce((a, d) => ({ v: a.v + d.total, w: a.w + d.views, s: a.s + d.shares }), { v: 0, w: 0, s: 0 });
+    return `<div class="bz"><div class="demo-note">Vista previa con datos de ejemplo ficticios.</div><div class="bz-top"><div><span class="kicker">Panel de marca</span><h1>${DEMO_BRAND.name}</h1></div><button class="btn btn-a" data-bnew="1">Nueva encuesta</button></div>
+      ${kpis([["Votos", fmt(tot.v)], ["Encuestas", String(DEMO_BRAND.polls.length)], ["Visitas", fmt(tot.w), "a las páginas de tus encuestas"], ["Compartidas", fmt(tot.s), "veces"]])}
+      <h2 class="bz-h2">Tus encuestas</h2><div class="bz-scroll"><table class="bz-table"><thead><tr><th>Encuesta</th><th>Estado</th><th class="v">Votos</th><th class="v">Visitas</th><th class="v">Compartida</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="muted" style="font-size:12px;margin-top:18px">Todos los datos son agregados: nunca mostramos votos ni perfiles individuales.</p></div>`;
+  },
+  brandpoll() {
+    const b = DEMO_BRAND.polls.find((x) => x.key === view.key) || DEMO_BRAND.polls[0], d = brandData(b);
+    const max = Math.max(...d.rows.map((r) => r.pct));
+    const daymax = Math.max(1, ...d.days);
+    const W = 600, H = 140, bw = W / d.days.length;
+    const bars = d.days.map((n, i) => { const h = n ? Math.max(3, (n / daymax) * (H - 24)) : 0; return `<rect x="${i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"><title>Hace ${29 - i} días: ${n} votos</title></rect>${h ? `<rect x="${i * bw + 1}" y="${H - h}" width="${bw - 2}" height="${h}" rx="3" fill="#222128" pointer-events="none"/>` : ""}`; }).join("");
+    const seg = (title, list) => `<div><h3>${title}</h3><table class="bz-table"><thead><tr><th>Grupo</th><th>Gana</th><th class="v">%</th><th class="v">Votos</th></tr></thead><tbody>${list.map(([g, w, pct, n]) => `<tr><td><b>${g}</b></td><td>${esc(w)}</td><td class="v">${pct}%</td><td class="v">${fmt(n)}</td></tr>`).join("")}</tbody></table></div>`;
+    const barList = (items) => `<ul class="bz-bars">${items.map(([l, n]) => `<li><span>${l}</span><i><b style="width:${(n / items[0][1]) * 100}%"></b></i><em>${fmt(n)}</em></li>`).join("")}</ul>`;
+    return `<div class="bz" id="report"><div class="demo-note no-print">Vista previa con datos de ejemplo ficticios.</div><button class="kicker no-print" data-go="brand">← ${DEMO_BRAND.name}</button>
+      <h1 style="font-size:clamp(32px,6cqi,46px);margin:6px 0 4px">${esc(b.title)}</h1><p class="muted" style="margin:0 0 12px;font-size:14px">${b.private ? "Privada · solo con enlace" : "Pública · patrocinada"} · Activa</p>
+      <div class="bz-actions no-print"><button class="btn" style="background:var(--lime)" data-bcopy="1">Copiar enlace</button><button class="btn" style="background:var(--pink);color:#fff" data-bshare="1">Compartir</button><button class="btn btn-ink" data-bprint="1">Informe PDF</button><button class="btn btn-line" data-bcsv="1">Descargar CSV</button></div>
+      ${kpis([["Votos", fmt(d.total), `${d.verified}% de cuentas verificadas`], ["Últimos 7 días", fmt(d.days.slice(-7).reduce((a, n) => a + n, 0)), "votos nuevos"], ["Visitas", fmt(d.views), "a la página de la encuesta"], ["Compartida", fmt(d.shares), "veces"]])}
+      <div class="bz-two"><section><h2 class="bz-h2">Resultados</h2><ul class="bz-res">${d.rows.map((r, i) => `<li><div><b>${esc(r.l)}</b><span>${r.pct}% · ${fmt(r.n)} votos</span></div><i><b style="width:${(r.pct / max) * 100}%;background:${i ? "var(--ink)" : "var(--pink)"}"></b></i></li>`).join("")}</ul></section>
+      <section><h2 class="bz-h2">Votos por día</h2><p class="muted" style="font-size:13px;margin:0 0 6px">Últimos 30 días · pasa el ratón por las barras.</p><svg viewBox="0 0 ${W} ${H + 20}" style="width:100%;height:auto" role="img" aria-label="Votos por día"><line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#e7e6e1"/>${bars}<text x="0" y="${H + 15}" font-size="11" fill="#6f6e77">hace 30 días</text><text x="${W}" y="${H + 15}" font-size="11" fill="#6f6e77" text-anchor="end">hoy</text><text x="${W}" y="11" font-size="11" fill="#6f6e77" text-anchor="end">máx. ${daymax}/día</text></svg></section></div>
+      <h2 class="bz-h2">¿Qué opina cada grupo?</h2><div class="bz-three">${seg("Por país", d.seg.pais)}${seg("Por edad", d.seg.edad)}${seg("Por género", d.seg.genero)}</div>
+      <div class="bz-two"><section><h2 class="bz-h2">De dónde llegan las visitas</h2>${barList(d.sources)}</section><section><h2 class="bz-h2">Dónde la comparte la gente</h2>${barList(d.channels)}</section></div>
+      <p class="muted" style="font-size:12px;margin-top:18px">Datos agregados. Desgloses con cuentas verificadas y grupos de al menos 20 votos. Votación abierta: no es un estudio representativo.</p></div>`;
+  },
   create() {
     if (!user) return `<div style="max-width:420px;margin:10px auto;display:grid;gap:14px"><h1 style="font-size:44px">Crea tu pregunta</h1><p class="muted" style="margin:0">Necesitas una cuenta. Si la publicamos, ganas 100 puntos.</p><button class="btn btn-ink" data-go="login" data-next="__create">Crear cuenta</button></div>`;
     return `<div style="max-width:560px;margin:0 auto;display:grid;gap:16px"><h1 style="font-size:44px">Crea tu pregunta</h1><p class="muted" style="margin:0">Dos opciones para un duelo o hasta diez para un ranking. La revisamos antes de publicarla.</p>
@@ -730,7 +821,7 @@ function go(name, data = {}) { view = { name, ...data }; render(); window.scroll
 
 document.addEventListener("pointerdown", (e) => { if (e.target.closest(".feed .after")) clearTimer(); });
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("button, tr[data-poll]");
+  const t = e.target.closest("button, tr[data-poll], tr[data-bpoll]");
   if (!t) return;
   const d = t.dataset;
   if (d.fvote !== undefined) { const p = feedPoll(); castVote(p.id, d.fvote === "other" ? null : Number(d.fvote)); return renderFeed(); }
@@ -754,10 +845,17 @@ document.addEventListener("click", (e) => {
   if (d.seg) { view.seg = d.seg; return render(); }
   if (d.net) return toast(d.net === "1" ? "En la web real se descarga la imagen vertical para Stories" : "Enlace copiado");
   if (t.id === "logout") { user = null; store.set("user", null); return go("home"); }
+  if (d.bpoll) return go("brandpoll", { key: d.bpoll });
+  if (d.bprint) return window.print();
+  if (d.bcopy) return toast("Enlace copiado");
+  if (d.bcsv) return toast("En la web real se descarga el CSV con los datos agregados");
+  if (d.bnew) return toast("En la web real se abre el formulario: privada o pública patrocinada");
+  if (d.bshare) { const b = DEMO_BRAND.polls.find((x) => x.key === view.key); return b && b.key === "cafe" ? openShare(POLLS.find((p) => p.title === "¿Café o té?").id) : toast("Encuesta privada: comparte su enlace con quien quieras"); }
   if (d.go) return go(d.go, d.next ? { next: d.next } : {});
 });
 
 document.addEventListener("submit", (e) => {
+  if (e.target.id === "leadForm") { e.preventDefault(); e.target.innerHTML = '<h2>¡Gracias!</h2><p>Te escribiremos pronto para preparar el piloto.</p>'; return; }
   e.preventDefault();
   const f = e.target;
   if (f.id === "fotherForm") { const txt = $("#fotherText").value.trim(); if (!txt) return; const p = feedPoll(); const [i, o] = resolveOther(p, txt); castVote(p.id, i, o); return renderFeed(); }
