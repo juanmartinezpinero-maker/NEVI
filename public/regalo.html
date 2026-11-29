@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Descubre tu Amigo Invisible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sealed Christmas envelope opened in private
+   IDEA a wrapped gift that only opens with your own code
+   PICTURE the big gift box, held to unwrap, the name bursting out
+   COLOUR night red ground in both themes, gold accent, pine green buttons
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT one centred column, one screen on laptop and phone */
+:root{color-scheme:dark;--gold:#f6b93b;--pine:#0b6e4f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+[hidden]{display:none!important}
+body{background:radial-gradient(circle at 50% 25%,#3a0f19,#12060a 70%);background-attachment:fixed;color:#fff;font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 24px max(5vw,16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,7vw,46px)}
+.stage{width:min(460px,100%);text-align:center;display:grid;gap:16px;justify-items:center;position:relative;z-index:1}
+.stage p{margin:0;color:#f1dfe2}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:14px;padding:13px 22px;font-weight:800;min-height:48px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn.big{background:var(--pine);border-color:transparent;font-size:18px;box-shadow:0 5px 0 #063d2c}
+.btn.big:active{transform:translateY(3px);box-shadow:0 2px 0 #063d2c}
+textarea{font:15px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;width:100%;border-radius:14px;border:2px solid rgba(255,255,255,.3);padding:12px;background:#fff;color:#1f1b2d}
+.err{color:#ffb3bd;font-weight:800;min-height:1.4em}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.who{font:800 clamp(48px,13vw,84px)/1 "Baloo 2",sans-serif;color:var(--gold);animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.boxwrap{position:relative;width:200px;height:200px}
+.boxwrap svg{width:100%;height:100%}
+.boxwrap.idle svg:first-child{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.boxwrap.shake svg:first-child{animation:shake .15s linear infinite}
+@keyframes shake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+#lid{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.open #lid{transform:translate(70px,-150px) rotate(35deg)}
+.ring{position:absolute;inset:-14px;pointer-events:none}
+.hold{background:var(--gold);color:#3a2600;border:0;border-radius:999px;padding:16px 30px;font-weight:800;font-size:18px;user-select:none;-webkit-user-select:none;touch-action:none;min-height:56px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px;text-align:left;width:100%}
+.card h4{margin:0 0 6px;font:700 15px Nunito,sans-serif;color:var(--gold)}
+.mini{display:grid;gap:6px}
+.mini div{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.mini b{white-space:nowrap;color:var(--gold)}
+.snow i{position:fixed;top:-10px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,105vh)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="stage" id="stage"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const RETOS=['Envuélvelo usando solo papel de periódico.','Esconde una pista en verso dentro del paquete.','Añade algo hecho a mano, aunque sea la tarjeta.','Entrégalo bailando 5 segundos.','Mete el regalo dentro de una caja mucho más grande.','Firma la tarjeta como un personaje famoso.','Usa un lazo que no sea rojo ni verde.','Despista: insinúa que te ha tocado otra persona.'];
+const IDEAS=[['Taza que cambia de color',10],['Calcetines navideños graciosos',7],['Vela aromática artesanal',12],['Puzzle de 1000 piezas',15],['Planta con maceta bonita',15],['Botella térmica',15],['Kit de spa',18],['Batería portátil para el móvil',20],['La novela del año',20],['Juego de mesa familiar',25],['Manta suave para el sofá',25],['Cesta con aceite, queso y turrón',40],['Altavoz bluetooth',30],['Auriculares inalámbricos',35],['Marco de fotos digital',50]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scramble(bytes,seed){let s=seed;return bytes.map(b=>{s=s*16807%2147483647;return b^(s&255)})}
+function decCode(txt){
+  try{
+    const clean=String(txt).toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
+    let bits='';for(const c of clean){const v=B32.indexOf(c);if(v<0)return null;bits+=v.toString(2).padStart(5,'0')}
+    const all=[];for(let i=0;i+8<=bits.length;i+=8)all.push(parseInt(bits.slice(i,i+8),2));
+    if(all.length<6)return null;
+    const bytes=scramble(all.slice(2,-1),all[0]*256+all[1]+1);
+    if((bytes.reduce((x,y)=>(x+y)&255,0)^90)!==all[all.length-1])return null;
+    const d=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)));
+    return Array.isArray(d)&&d[0]===1?d:null;
+  }catch(e){return null}
+}
+function fmtDate(s){try{return s?new Date(s+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}):''}catch(e){return s}}
+function confetti(){
+  if(reduce)return;
+  const c=$('fx'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;
+  const cols=['#d7263d','#f6b93b','#0b6e4f','#ffffff','#3a86ff'];
+  const ps=Array.from({length:150},()=>({x:W/2,y:H*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6}));
+  let t=0;(function f(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<150)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})();
+}
+const BOX=`<svg viewBox="0 0 220 220" aria-hidden="true"><ellipse cx="110" cy="205" rx="80" ry="8" fill="#000" opacity=".35"/>
+<rect x="35" y="95" width="150" height="108" rx="10" fill="#d7263d"/><rect x="110" y="95" width="75" height="108" rx="10" fill="#000" opacity=".15"/>
+<rect x="99" y="95" width="22" height="108" fill="#f6b93b"/>
+<g id="lid"><rect x="25" y="72" width="170" height="30" rx="8" fill="#e8384f"/><rect x="99" y="72" width="22" height="30" fill="#f6b93b"/>
+<path d="M110 72c-18-30-50-26-42-6 5 11 30 10 42 6zM110 72c18-30 50-26 42-6-5 11-30 10-42 6z" fill="#f6b93b"/></g></svg>
+<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#f6b93b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="295.3" stroke-dashoffset="295.3" id="ringC" transform="rotate(-90 50 50)"/></svg>`;
+
+function home(err){
+  $('stage').innerHTML=`<div class="boxwrap idle">${BOX}</div><h1>Descubre tu amigo invisible</h1><p>Toca el enlace que te han enviado por WhatsApp, o pega aquí tu código. Que nadie mire tu pantalla 👀</p>
+  <form id="f" class="stage" style="gap:10px"><textarea id="code" rows="3" autocomplete="off" spellcheck="false" placeholder="Pega aquí tu código" aria-label="Código secreto"></textarea><div class="err" id="e">${err||''}</div><button class="btn big">Abrir mi regalo</button></form>`;
+  $('f').onsubmit=ev=>{ev.preventDefault();const d=decCode($('code').value);if(!d){$('e').textContent='Ese código no es válido. Cópialo entero desde el mensaje.';return}confirmStep(d)};
+}
+function confirmStep(d){
+  $('stage').innerHTML=`<h1>¿Eres ${esc(d[1])}?</h1><p>Este regalo es solo para ${esc(d[1])}.</p><div class="row"><button class="btn" id="no">No</button><button class="btn big" id="yes">Sí, soy yo</button></div>`;
+  $('no').onclick=()=>{history.replaceState(null,'',location.pathname);home()};$('yes').onclick=()=>boxStep(d);
+}
+function boxStep(d){
+  $('stage').innerHTML=`<h1>Tu regalo te espera</h1><div class="boxwrap" id="bw">${BOX}</div><button class="hold" id="hold">Mantén pulsado para abrir</button><p>Suelta antes y se vuelve a cerrar 😉</p>`;
+  const b=$('hold'),bw=$('bw'),ring=$('ringC'),need=reduce?300:1400;let t0=0,raf=0;
+  const stop=()=>{if(bw.classList.contains('open'))return;cancelAnimationFrame(raf);t0=0;bw.classList.remove('shake');ring.style.strokeDashoffset=295.3};
+  const tick=now=>{const k=Math.min(1,(now-t0)/need);ring.style.strokeDashoffset=295.3*(1-k);if(k<1)raf=requestAnimationFrame(tick);else{bw.classList.remove('shake');bw.classList.add('open');confetti();setTimeout(()=>result(d),reduce?100:750)}};
+  const start=e=>{e.preventDefault();if(t0)return;t0=performance.now();bw.classList.add('shake');raf=requestAnimationFrame(tick)};
+  b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')start(e)});b.addEventListener('keyup',stop);
+}
+function result(d){
+  const [,giver,rec,budget,date,place,group,reto]=d,b=+budget||0;
+  let ideas=IDEAS.filter(i=>!b||i[1]<=b);const good=ideas.filter(i=>i[1]>=b*.35);if(good.length>=3)ideas=good;
+  ideas=ideas.sort(()=>Math.random()-.5).slice(0,3);
+  const info=[group&&['Grupo',group],date&&['Fecha',fmtDate(date)],place&&['Lugar',place],b&&['Presupuesto máximo',b+' €']].filter(Boolean);
+  $('stage').innerHTML=`<p>${esc(giver)}, te ha tocado regalar a…</p><div class="who">${esc(rec)}</div>
+  ${info.length?`<div class="card"><h4>🎁 El intercambio</h4><div class="mini">${info.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></div>`:''}
+  <div class="card"><h4>🎯 Tu reto secreto</h4><p>${esc(RETOS[+reto||0]||RETOS[0])}</p></div>
+  ${ideas.length?`<div class="card"><h4>💡 Ideas${b?` de hasta ${b} €`:''}</h4><div class="mini">${ideas.map(([t,p])=>`<div><span>${esc(t)}</span><b>~${p} €</b></div>`).join('')}</div></div>`:''}
+  <p>🤫 Ni una palabra hasta el día del intercambio. Puedes volver a mirarlo con el mismo código.</p><button class="btn big" id="hide">Ocultar</button>`;
+  $('hide').onclick=()=>home();
+}
+if(!reduce)$('snow').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*47)%100}%;animation-duration:${8+(i%5)*2}s;animation-delay:-${i*.9}s"></i>`).join('');
+const fromLink=decodeURIComponent(location.hash.slice(1));
+if(fromLink){const d=decCode(fromLink);if(d)confirmStep(d);else home('El enlace está incompleto. Pide que te lo vuelvan a enviar o pega el código aquí.')}else home();
+}
+</script>
+</body>
+</html>
