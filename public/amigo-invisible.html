@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Generador Amigo Invisible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool with a festive skin: the organiser's desk
+   IDEA a stack of sealed envelopes ready to post, one per person
+   PICTURE the list of sealed codes, each with its name label and send buttons
+   COLOUR white ground, Christmas red band, pine green action, gold accent
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT red band title; left column group + people, right column envelopes; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#1f1b2d,#f4efe6);--soft:light-dark(#6a6478,#b9b2a6);--red:#d7263d;--pine:light-dark(#0b6e4f,#3fbf8f);--gold:#f6b93b;--panel:light-dark(#f6f3ee,#16231f);--line:light-dark(#e6e0d6,#26362f);--card:light-dark(#ffffff,#1b2a25)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--red);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.hero h1{font-size:clamp(32px,5.5vw,50px)}
+.hero p{margin:8px 0 0;max-width:60ch;opacity:.95}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.steps span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.panel+.panel{margin-top:20px}
+.panel h2{font-size:26px;margin-bottom:12px}
+label{font-weight:800;font-size:14px;display:block;margin-bottom:5px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.field{margin-bottom:12px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) 44px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.prow b{font:700 18px "Baloo 2",sans-serif;overflow-wrap:anywhere}
+.prow select{padding:8px;font-size:15px}
+.x{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;height:42px;font-weight:800}
+.btn{border-radius:14px;padding:12px 20px;font-weight:800;min-height:46px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.big{background:var(--pine);color:#fff;border-color:transparent;font-size:18px;width:100%;box-shadow:0 5px 0 color-mix(in srgb,var(--pine) 60%,#000)}
+.btn.big:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--pine) 60%,#000)}
+.btn.wa{background:#25d366;color:#06381c;border-color:transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:15px}
+.hint{color:var(--soft);font-size:14px}
+.err{color:var(--red);font-weight:800;min-height:1.4em;margin-top:8px}
+.env{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;margin-bottom:12px;animation:in .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes in{from{transform:translateY(16px) scale(.96);opacity:0}}
+.env svg{width:52px;height:40px}
+.env h3{font-size:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ok{font:800 13px Nunito,sans-serif;color:var(--pine)}
+.code{font:13px/1.45 ui-monospace,Menlo,monospace;color:var(--soft);overflow-wrap:anywhere;margin:4px 0 10px;background:var(--panel);border-radius:10px;padding:8px 10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.empty{text-align:center;padding:30px 10px;color:var(--soft)}
+.empty svg{width:150px;height:auto;margin-bottom:8px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(10,8,14,.55)}
+.sheet{background:var(--bg);color:var(--ink);border-radius:22px;padding:22px;width:min(420px,100%)}
+.shuffle{position:fixed;inset:0;z-index:55;display:grid;place-items:center;background:radial-gradient(circle,#3a0f19,#12060a);color:#fff;text-align:center}
+.cards{position:relative;width:200px;height:140px;margin:0 auto 10px}
+.cards span{position:absolute;left:60px;top:20px;width:80px;height:100px;border-radius:12px;background:var(--red);border:3px solid #fff;animation:sh .5s ease-in-out infinite alternate}
+.cards span:nth-child(2){background:#0b6e4f;animation-delay:-.25s}
+.cards span:nth-child(3){background:var(--gold);animation-delay:-.4s}
+@keyframes sh{from{transform:translateX(-60px) rotate(-14deg)}to{transform:translateX(60px) rotate(14deg)}}
+textarea{width:100%;font:13px ui-monospace,monospace;border-radius:12px;padding:10px;margin-top:10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="wrap">
+  <h1>Generador del amigo invisible</h1>
+  <p>Tu herramienta privada. Haces el sorteo, envías a cada persona su código sellado y ni tú sabes quién le toca a quién.</p>
+  <div class="steps"><span>1 · Apunta a la familia</span><span>2 · Sortea</span><span>3 · Envía cada código</span></div>
+</div></header>
+
+<main class="band"><div class="wrap cols">
+  <div>
+    <section class="panel">
+      <h2>El grupo</h2>
+      <div class="field"><label for="gName">Nombre del grupo</label><input id="gName" maxlength="30" placeholder="Familia Martínez"></div>
+      <div class="grid2">
+        <div class="field"><label for="gDate">Día del intercambio</label><input id="gDate" type="date"></div>
+        <div class="field"><label for="gBudget">Presupuesto máximo (€)</label><input id="gBudget" type="number" min="1" max="500" inputmode="numeric"></div>
+      </div>
+      <div class="field" style="margin-bottom:0"><label for="gPlace">Lugar</label><input id="gPlace" maxlength="30" placeholder="Casa de los abuelos"></div>
+    </section>
+    <section class="panel">
+      <div class="top"><h2 style="margin:0">Participantes <span class="hint" id="pCount"></span></h2><button class="btn sm" id="clearP">Vaciar lista</button></div>
+      <form class="add" id="addF"><input id="newName" maxlength="24" placeholder="Escribe un nombre y pulsa Añadir" aria-label="Nombre"><button class="btn">Añadir</button></form>
+      <div id="pList"></div>
+      <p class="hint" style="margin-bottom:0">La columna "No le puede tocar" sirve para parejas: nunca se regalarán entre sí.</p>
+    </section>
+  </div>
+  <section class="panel">
+    <div class="top"><h2 style="margin:0">Códigos para enviar</h2><span class="hint" id="sentCount"></span></div>
+    <div id="out"></div>
+    <button class="btn big" id="drawBtn">🎅 Sortear y generar códigos</button>
+    <div class="err" id="err"></div>
+  </section>
+</div></main>
+
+<div class="ov" id="confirm" hidden><div class="sheet" id="confirmBox"></div></div>
+<div class="shuffle" id="shuffle" hidden><div><div class="cards"><span></span><span></span><span></span></div><h2 style="font-size:32px">Sorteando en secreto…</h2></div></div>
+
+<script>
+{
+const REVEAL_URL=location.origin+'/regalo.html';
+const KEY='amigoInvisibleGenerador.v1';
+const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const NRETOS=8;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ENV=`<svg viewBox="0 0 52 40" aria-hidden="true"><rect x="1" y="4" width="50" height="34" rx="5" fill="#d7263d"/><path d="M1 8l25 17L51 8" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="26" cy="24" r="6" fill="#f6b93b"/></svg>`;
+
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){state=null}
+if(!state)state={group:{name:'Familia Pérez',date:'2026-12-24',budget:25,place:''},people:['Abuela Carmen','Juan','Lucía','Pablo','Marta'].map(n=>({id:uid(),name:n,ex:''})),codes:null,example:true};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+function scramble(bytes,seed){let s=seed;return bytes.map(b=>{s=s*16807%2147483647;return b^(s&255)})}
+function encCode(arr){
+  const bytes=[...new TextEncoder().encode(JSON.stringify(arr))];
+  const a=Math.random()*256|0,b=Math.random()*256|0;
+  const sum=bytes.reduce((x,y)=>(x+y)&255,0);
+  const all=[a,b,...scramble(bytes,a*256+b+1),sum^90];
+  let bits='',out='';all.forEach(x=>bits+=x.toString(2).padStart(8,'0'));
+  while(bits.length%5)bits+='0';
+  for(let i=0;i<bits.length;i+=5)out+=B32[parseInt(bits.slice(i,i+5),2)];
+  return out.match(/.{1,4}/g).join('-');
+}
+
+function render(){
+  const g=state.group,ps=state.people;
+  $('gName').value=g.name;$('gDate').value=g.date;$('gBudget').value=g.budget;$('gPlace').value=g.place;
+  $('pCount').textContent=`(${ps.length})`;
+  $('pList').innerHTML=ps.length?`<div class="prow hint" style="border:0;padding-top:0"><span>Nombre</span><span>No le puede tocar</span><span></span></div>`+ps.map(p=>`<div class="prow"><b>${esc(p.name)}</b><select data-ex="${p.id}" aria-label="A ${esc(p.name)} no le puede tocar"><option value="">Nadie</option>${ps.filter(o=>o.id!==p.id).map(o=>`<option value="${o.id}" ${p.ex===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}</select><button class="x" data-del="${p.id}" aria-label="Quitar a ${esc(p.name)}">✕</button></div>`).join('')
+    :`<p class="hint">Todavía no hay nadie. Añade al menos 3 personas.</p>`;
+  const c=state.codes;
+  $('drawBtn').textContent=c?'🔄 Repetir sorteo':'🎅 Sortear y generar códigos';
+  $('drawBtn').style.cssText=c?'background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;font-size:16px':'';
+  if(!c){
+    $('sentCount').textContent='';
+    $('out').innerHTML=`<div class="empty"><svg viewBox="0 0 150 90" aria-hidden="true"><rect x="10" y="22" width="80" height="56" rx="8" fill="#d7263d" transform="rotate(-8 50 50)"/><rect x="50" y="18" width="88" height="60" rx="8" fill="#0b6e4f" transform="rotate(6 94 48)"/><path d="M52 24l42 28 42-28" fill="none" stroke="#fff" stroke-width="3" transform="rotate(6 94 48)"/><circle cx="96" cy="52" r="9" fill="#f6b93b"/></svg><p>Cuando hagas el sorteo aparecerá aquí un sobre sellado para cada persona, listo para enviar por WhatsApp.</p></div>`;
+    return;
+  }
+  const sent=c.filter(x=>x.sent).length;
+  $('sentCount').textContent=`${sent} de ${c.length} enviados`;
+  $('out').innerHTML=c.map((x,i)=>`<div class="env" style="animation-delay:${i*.07}s">${ENV}<div><h3>Para ${esc(x.name)} ${x.sent?'<span class="ok">✓ Enviado</span>':''}</h3><div class="code">${esc(x.code)}</div><div class="acts"><a class="btn wa sm" target="_blank" rel="noopener" data-sent="${i}" href="https://wa.me/?text=${encodeURIComponent(msg(x))}">Enviar por WhatsApp</a><button class="btn sm" data-copy="${i}">Copiar mensaje</button></div></div></div>`).join('')
+    +`<textarea id="fb" rows="6" readonly hidden aria-label="Mensaje para copiar"></textarea><p class="hint">El código no se puede leer: solo lo abre su enlace. No toques tú los enlaces, o verás el secreto de esa persona.</p>`;
+}
+function msg(x){
+  return `🎁 Amigo invisible ${state.group.name||''}\n\nHola ${x.name}, toca este enlace para descubrir a quién le regalas:\n\n${REVEAL_URL}#${x.code.replace(/-/g,'')}\n\n¡No se lo enseñes a nadie! 🤫`;
+}
+
+function ask(title,text,ok,fn){
+  $('confirmBox').innerHTML=`<h2 style="font-size:26px;margin-bottom:8px">${esc(title)}</h2><p>${esc(text)}</p><div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="cNo">Cancelar</button><button class="btn" id="cYes" style="background:var(--red);color:#fff;border-color:transparent">${esc(ok)}</button></div>`;
+  $('confirm').hidden=false;$('cNo').onclick=()=>$('confirm').hidden=true;$('cYes').onclick=()=>{$('confirm').hidden=true;fn()};
+}
+function changed(){if(state.codes){state.codes=null;$('err').textContent='Has cambiado algo, así que el sorteo anterior se ha anulado. Vuelve a sortear.'}state.example=false;save();render()}
+
+function doDraw(){
+  const ps=state.people,g=state.group;
+  $('err').textContent='';
+  if(ps.length<3){$('err').textContent='Hacen falta al menos 3 personas.';return}
+  let ids=null;
+  for(let t=0;t<5000&&!ids;t++){const s=ps.map(p=>p.id).sort(()=>Math.random()-.5);if(ps.every((p,i)=>s[i]!==p.id&&s[i]!==p.ex&&ps.find(o=>o.id===s[i]).ex!==p.id))ids=s}
+  if(!ids){$('err').textContent='Con esas restricciones no hay sorteo posible. Quita alguna en "No le puede tocar".';return}
+  state.codes=ps.map((p,i)=>{const r=ps.find(o=>o.id===ids[i]);return {name:p.name,sent:false,code:encCode([1,p.name,r.name,+g.budget||0,g.date||'',g.place||'',g.name||'',Math.random()*NRETOS|0])}});
+  ids=null;save();
+  $('shuffle').hidden=false;
+  setTimeout(()=>{$('shuffle').hidden=true;render()},reduce?200:1800);
+}
+
+$('drawBtn').onclick=()=>state.codes?ask('¿Repetir el sorteo?','Los códigos anteriores dejarán de valer para este sorteo. Tendrás que enviar los nuevos a todos.','Sí, repetir',doDraw):doDraw();
+$('addF').onsubmit=e=>{e.preventDefault();const n=$('newName').value.trim();if(!n)return;
+  if(state.people.some(p=>p.name.toLowerCase()===n.toLowerCase())){$('err').textContent=`${n} ya está en la lista. Añade una inicial para distinguirlos.`;return}
+  if(state.example){state.people=[];state.example=false}
+  state.people.push({id:uid(),name:n,ex:''});$('newName').value='';$('err').textContent='';changed();$('newName').focus()};
+$('pList').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;state.people=state.people.filter(p=>p.id!==id);state.people.forEach(p=>{if(p.ex===id)p.ex=''});changed()});
+$('pList').addEventListener('change',e=>{const id=e.target.dataset.ex;if(!id)return;const p=state.people.find(x=>x.id===id),v=e.target.value;
+  state.people.forEach(o=>{if(o.ex===p.id&&o.id!==v)o.ex=''});p.ex=v;const q=state.people.find(o=>o.id===v);if(q){state.people.forEach(o=>{if(o.ex===q.id&&o.id!==p.id)o.ex=''});q.ex=p.id}changed()});
+$('clearP').onclick=()=>ask('¿Vaciar la lista?','Se quitarán todos los participantes y el sorteo.','Vaciar',()=>{state.people=[];changed()});
+[['gName','name'],['gDate','date'],['gBudget','budget'],['gPlace','place']].forEach(([id,k])=>$(id).addEventListener('change',e=>{state.group[k]=k==='budget'?Math.max(0,+e.target.value||0):e.target.value.trim();changed()}));
+$('out').addEventListener('click',e=>{
+  const t=e.target,i=t.dataset.sent??t.dataset.copy;if(i===undefined)return;
+  const x=state.codes[+i];x.sent=true;save();
+  if(t.dataset.copy!==undefined){const m=msg(x);const fb=()=>{const a=$('fb');a.hidden=false;a.value=m;a.focus();a.select();t.textContent='Cópialo de abajo'};
+    try{navigator.clipboard.writeText(m).then(()=>{t.textContent='¡Copiado!';setTimeout(render,900)},fb)}catch(err){fb()}}
+  else setTimeout(render,300);
+});
+$('confirm').addEventListener('click',e=>{if(e.target===$('confirm'))$('confirm').hidden=true});
+render();
+}
+</script>
+</body>
+</html>
